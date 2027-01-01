@@ -7,7 +7,7 @@ $env:AWS_PROFILE = 'sandbox-admin'
 terraform -chdir=infra/baseline plan -destroy "-var-file=baseline.tfvars" -no-color -input=false -lock=false
 ```
 
-**Result:** `Plan: 0 to add, 0 to change, 45 to destroy.` Exit code 0, no errors. The real destroy is scheduled for the end of the sprint (2026-11-28), because the follow-on projects depend on this baseline. `guardrails` is not touched by `destroy` (only by `destroy-all`).
+**Result:** `Plan: 0 to add, 0 to change, 45 to destroy.` Exit code 0, no errors. The real destroy was run on 2027-01-01 (45 destroyed; see [teardown.md](../operations/teardown.md) for the post-destroy scan). This file is the plan from 2026-11-20, kept as it was. `guardrails` is not touched by `destroy` (only by `destroy-all`).
 
 ## What would be destroyed (45 resources)
 

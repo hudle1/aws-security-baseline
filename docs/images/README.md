@@ -1,6 +1,6 @@
 # Screenshots
 
-Save screenshots **in this folder** as PNG, using the file names below, then uncomment the image line in the root [README](../../README.md) (the comment in the Demo section shows the syntax). **Take them before the baseline is destroyed** (planned 2026-11-28): the Security Hub scorecard and the GuardDuty finding only exist while the stack does.
+Save screenshots **in this folder** as PNG, using the file names below, then uncomment the image line in the root [README](../../README.md) (the comment in the Demo section shows the syntax). **Take them while the baseline is deployed** (it was destroyed on 2027-01-01, so new screenshots need a redeploy): the Security Hub scorecard and the GuardDuty finding only exist while the stack does.
 
 ## The shots
 
