@@ -5,7 +5,7 @@
 
 A Terraform security baseline for a personal AWS account: **CloudTrail, GuardDuty, Security Hub (FSBP + CIS v5.0.0), AWS Config, IAM Access Analyzer, real-time email alerts and free account guardrails**, with one-command teardown, tests, and evidence taken from the live account.
 
-> **Status:** v1 complete. Deployed and verified on 2026-11-20 (35 of 35 controls pass). The billed baseline stack is torn down after the demo (planned 2026-11-28); the free guardrails stay. The evidence below was collected from the live account before that.
+> **Status:** v1 complete. Deployed and verified on 2026-11-20 (35 of 35 controls pass). The billed baseline stack was **torn down on 2027-01-01** (45 resources destroyed; a read-only scan of all 17 regions found nothing left except 3 KMS keys pending deletion until 2027-01-08); the free guardrails stay. The evidence below was collected from the live account before the teardown and is kept in [docs/evidence/](docs/evidence/README.md). Teardown record: [teardown.md](docs/operations/teardown.md).
 
 ## 1. Why this matters
 
@@ -151,7 +151,7 @@ Measured with Cost Explorer on 2026-11-20 (estimated, 20 days, includes the free
 | IAM Access Analyzer | $0.01 |
 | CloudTrail, GuardDuty, Security Hub, SNS, CloudWatch | $0.00 |
 
-**Estimate (not measured):** while the baseline is deployed, about **$3 to $4 a month**, almost all of it the three KMS keys at $1 each. Security Hub and GuardDuty have 30-day free trials that started on 2026-11-18/19; the planned teardown on 2026-11-28 comes before they end, so they may never bill. After `destroy`, the guardrails cost $0 and the $10 budget alarm remains. Whether a KMS key in its 7-day pending-deletion window is billed is unverified. Every component page has a cost section; the estimates marked "to verify" are checked against Cost Explorer after teardown.
+**Estimate (not measured):** while the baseline is deployed, about **$3 to $4 a month**, almost all of it the three KMS keys at $1 each. Security Hub and GuardDuty have 30-day free trials that started on 2026-11-18/19; the teardown on 2027-01-01 came after those trials ended, so they may have billed (check Cost Explorer). After `destroy`, the guardrails cost $0 and the $10 budget alarm remains. Whether a KMS key in its 7-day pending-deletion window is billed is unverified. Every component page has a cost section; the estimates marked "to verify" are checked against Cost Explorer after teardown.
 
 ## 8. What I'd do in production
 
@@ -174,7 +174,9 @@ v1 is complete. v1.1, in rough order:
 4. Enable GuardDuty Lambda protection when the guardduty-triage project deploys its Lambda ([ADR-015](docs/decisions/015-guardduty-s3-protection-only.md)).
 5. CloudWatch Logs and the CIS 4.1 to 4.15 alarms (decision deferred as Tier 1, [ADR-005](docs/decisions/005-cloudwatch-logs-and-cis-alarms-later.md)).
 6. Make CodeQL a required check on `main` (it runs today but does not gate merges).
-7. Run `make.ps1` apply and destroy end to end at the first real teardown and correct the docs where reality differs; re-run Security Hub and Prowler after the default-VPC cleanup ([ADR-020](docs/decisions/020-delete-default-vpcs.md)).
+7. Run `make.ps1` apply end to end at the next deploy (destroy was run for real on 2027-01-01 and the docs corrected); re-run Security Hub and Prowler after the default-VPC cleanup ([ADR-020](docs/decisions/020-delete-default-vpcs.md)).
+8. Make `verify.ps1` report "not found" instead of erroring (the `CliArgs` null errors) when a resource such as the log bucket does not exist, so it runs cleanly after a teardown.
+9. Move the alerting path out of the account it watches. Today the alert rules and SNS topic live in the same stack as the trail and detectors, so the teardown on 2027-01-01 deleted the alerting path along with them and no tamper alert fired. Production fix: send security events to a separate security / log-archive account that the workload account cannot modify ([threat #22](docs/threat-model.md)).
 
 ## 10. Skills demonstrated
 

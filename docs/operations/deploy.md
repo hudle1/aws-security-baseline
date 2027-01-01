@@ -2,7 +2,7 @@
 
 How to stand this baseline up in a **personal sandbox AWS account**, from nothing. Commands are PowerShell (Windows 11, Windows PowerShell 5.1). Never use this with an employer's or any production account: it is built for one person, one region and a $10/month budget.
 
-**Verification status:** the plan, check, verify and test targets of `make.ps1` were run against the live account on 2026-11-20 and behave as written here. The `apply-*`, `deploy` and `destroy*` targets of `make.ps1` have **not yet been run end to end** (pending: first full run, at the 2026-11-28 teardown and redeploy). The stacks themselves were deployed in Phases 3 to 5 with the equivalent `terraform` commands that `make.ps1` wraps.
+**Verification status:** the plan, check, verify and test targets of `make.ps1` were run against the live account on 2026-11-20 and behave as written here. The `apply-*`, `deploy` and `destroy*` targets of `make.ps1` have **not yet been run end to end** (`destroy` was run for real on 2027-01-01 and worked; the `apply-*` targets and `deploy` are still pending until the next redeploy). The stacks themselves were deployed in Phases 3 to 5 with the equivalent `terraform` commands that `make.ps1` wraps.
 
 ## What you get, and what it costs
 

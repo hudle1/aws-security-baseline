@@ -1,0 +1,50 @@
+aws-security-baseline: control verification (read-only)
+Date (UTC): 2027-01-01 23:45:33   Region: us-east-1   Profile: sandbox-admin
+Account: <ACCOUNT_ID> (matches account_id in baseline.tfvars)
+
+== guardrails stack: 8 of 8 passed
+
+Result Control                                         Detail                                                                                      
+------ -------                                         ------                                                                                      
+PASS   IAM password policy (CIS 1.7/1.8)               min length 20 (>=14), reuse 24 (>=24), upper/lower/number/symbol all required: True         
+PASS   Account S3 Block Public Access (4 flags)        BlockPublicAcls=True IgnorePublicAcls=True BlockPublicPolicy=True RestrictPublicBuckets=True
+PASS   IAM Access Analyzer (account zone of trust)     1 ACTIVE analyzer(s) of type ACCOUNT                                                        
+PASS   Budget monthly-10-usd (limit + 3 notifications) limit 10.0 USD/MONTHLY, notifications: 2 actual + 1 forecasted                              
+PASS   EBS default encryption (EC2.7)                  EbsEncryptionByDefault=True                                                                 
+PASS   Security contact set (Account.1)                SECURITY contact exists with name, email and phone (values not shown)                       
+PASS   Support role with AWSSupportAccess (IAM.18)     role exists; AWSSupportAccess attached: True                                                
+PASS   SSM public document sharing blocked (SSM.7)     SettingValue=Disable
+
+== baseline stack: 0 of 27 passed
+
+Result Control                                               Detail                                                                                                                                              
+------ -------                                               ------                                                                                                                                              
+FAIL   CloudTrail exists, multi-region                       trail not found                                                                                                                                     
+FAIL   CloudTrail is logging                                 ERROR: aws cloudtrail get-trail-status failed (exit 254)                                                                                            
+FAIL   CloudTrail log file validation (CIS 3.2)              LogFileValidationEnabled=                                                                                                                           
+FAIL   CloudTrail encrypted with KMS (CIS 3.5)               no KMS key                                                                                                                                          
+FAIL   Log bucket: versioning Enabled                        ERROR: Cannot bind argument to parameter 'CliArgs' because it is null.                                                                              
+FAIL   Log bucket: Block Public Access (4 flags)             ERROR: Cannot bind argument to parameter 'CliArgs' because it is null.                                                                              
+FAIL   Log bucket: default encryption aws:kms                ERROR: Cannot bind argument to parameter 'CliArgs' because it is null.                                                                              
+FAIL   Log bucket: ACLs disabled (BucketOwnerEnforced)       ERROR: Cannot bind argument to parameter 'CliArgs' because it is null.                                                                              
+FAIL   Log bucket: policy denies non-TLS requests            ERROR: Cannot bind argument to parameter 'CliArgs' because it is null.                                                                              
+FAIL   KMS key rotation: alias/baseline-cloudtrail (CIS 3.6) ERROR: aws kms describe-key failed (exit 254)                                                                                                       
+FAIL   KMS key rotation: alias/baseline-config (CIS 3.6)     ERROR: aws kms describe-key failed (exit 254)                                                                                                       
+FAIL   KMS key rotation: alias/baseline-alerts (CIS 3.6)     ERROR: aws kms describe-key failed (exit 254)                                                                                                       
+FAIL   Config recorder: 7 required resource types            frequency=, missing types: AWS::S3::Bucket, AWS::KMS::Key, AWS::CloudTrail::Trail, AWS::IAM::Role, AWS::IAM::Policy, AWS::IAM::User, AWS::IAM::Group
+FAIL   Config recorder is recording                          recording=, lastStatus=                                                                                                                             
+FAIL   Config delivers to the log bucket                     history delivery lastStatus=                                                                                                                        
+FAIL   GuardDuty detector enabled                            no detector                                                                                                                                         
+FAIL   GuardDuty S3 Protection ENABLED                       S3_DATA_EVENTS=                                                                                                                                     
+FAIL   Security Hub: FSBP standard READY                     ERROR: aws securityhub get-enabled-standards failed (exit 254)                                                                                      
+FAIL   Security Hub: CIS v5.0.0 standard READY               ERROR: aws securityhub get-enabled-standards failed (exit 254)                                                                                      
+FAIL   SNS alert topic: subscription confirmed               ERROR: aws sns get-topic-attributes failed (exit 254)                                                                                               
+FAIL   SNS alert topic: encrypted with a CMK                 ERROR: aws sns get-topic-attributes failed (exit 254)                                                                                               
+FAIL   Alert rule ENABLED: cloudtrail-tamper                 rule not found                                                                                                                                      
+FAIL   Alert rule ENABLED: kms-tamper                        rule not found                                                                                                                                      
+FAIL   Alert rule ENABLED: logbucket-tamper                  rule not found                                                                                                                                      
+FAIL   Alert rule ENABLED: config-tamper                     rule not found                                                                                                                                      
+FAIL   Alert rule ENABLED: guardduty-high                    rule not found                                                                                                                                      
+FAIL   Alert rule ENABLED: access-analyzer-active            rule not found
+
+TOTAL: 8 of 35 passed
