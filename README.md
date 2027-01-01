@@ -175,6 +175,7 @@ v1 is complete. v1.1, in rough order:
 5. CloudWatch Logs and the CIS 4.1 to 4.15 alarms (decision deferred as Tier 1, [ADR-005](docs/decisions/005-cloudwatch-logs-and-cis-alarms-later.md)).
 6. Make CodeQL a required check on `main` (it runs today but does not gate merges).
 7. Run `make.ps1` apply end to end at the next deploy (destroy was run for real on 2027-01-01 and the docs corrected); re-run Security Hub and Prowler after the default-VPC cleanup ([ADR-020](docs/decisions/020-delete-default-vpcs.md)).
+8. Make `verify.ps1` report "not found" instead of erroring (the `CliArgs` null errors) when a resource such as the log bucket does not exist, so it runs cleanly after a teardown.
 
 ## 10. Skills demonstrated
 
